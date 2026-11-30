@@ -6,7 +6,7 @@ import { getOpenJobs } from "@/lib/careers";
 import { SITE_URL } from "@/lib/site-config";
 
 // getOpenJobs() below is date-dependent (see isJobOpen in lib/careers-status.ts)
-// the same way app/careers/page.tsx is - without this, a job's presence here
+// the same way app/careers/(list)/page.tsx is - without this, a job's presence here
 // would freeze at whatever was open/closed at build time instead of updating
 // as deadlines pass.
 export const dynamic = "force-dynamic";
