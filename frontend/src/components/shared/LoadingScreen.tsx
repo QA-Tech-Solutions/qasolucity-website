@@ -3,13 +3,11 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-// Shown whenever a navigation hits a dynamic route segment that has to
-// render on the server per-request (/careers, /certification/enroll,
-// /dashboard/*, /resources/[slug] - see next.config.ts's build output
-// for the full "ƒ Dynamic" list) and takes long enough to suspend.
-// Static pages resolve from their prerendered HTML before this ever has
-// a chance to paint, so this is purely upside: no regression risk for
-// the pages that already loaded instantly.
+// Re-exported as loading.tsx by the dynamic routes that never call
+// notFound(): /careers (the listing only), /certification/enroll and
+// /dashboard/*. Don't add it back at app/loading.tsx, or above any other
+// route that can 404: a loading boundary starts streaming the response with
+// a 200 before notFound() runs, so every missing page stops returning 404.
 //
 // Three rings recreate the logo's own concentric-circle motif rather
 // than reusing it as a flat spinning image - each rotates at its own
@@ -22,7 +20,7 @@ const RINGS = [
   { radius: 40, color: "#A78BFA", dasharray: "145 106", duration: 2.6, direction: 1 },
 ];
 
-export default function Loading() {
+export default function LoadingScreen() {
   return (
     <div
       role="status"
